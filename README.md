@@ -1,10 +1,21 @@
-# Catswipe
+<p align="center">
+  <img src="frontend/public/icon.svg" alt="Catswipe logo" width="120">
+</p>
+
+<h1 align="center">Catswipe</h1>
 
 [Polski](README.pl.md)
 
 A small installable web app (PWA) for cleaning up your [Immich](https://immich.app) library from your phone: it shows a random photo from your timeline, you **swipe left to trash it** or **right to keep it**. One Docker container, self-hosted, interface in English and Polish.
 
 This is an independent project, not affiliated with Immich.
+
+<p align="center">
+  <img src="docs/screenshots/en-deck.png" alt="Photo card" width="24%">
+  <img src="docs/screenshots/en-trash.png" alt="Swipe left: trash" width="24%">
+  <img src="docs/screenshots/en-keep.png" alt="Swipe right: keep" width="24%">
+  <img src="docs/screenshots/en-menu.png" alt="Menu with two accounts" width="24%">
+</p>
 
 ## What it does
 
@@ -22,6 +33,10 @@ To switch to another person you **log in as them, with their e-mail and password
 - The password is sent to Immich and not stored; only the session token is kept, encrypted.
 - **Partner photos are never shown**, even with partner sharing on the timeline. Only assets owned by the active account can appear or be deleted.
 - Your Immich server must have password login enabled.
+
+### Several accounts at once: cleaning up partner photos too
+
+Immich does not let you delete photos your partner shares with you. In Catswipe you can add several accounts to one device (yours and your partner's, each with its own password) and choose **All, taking turns**: cards alternate between accounts, and every photo is trashed by the account that owns it. So you can tidy up both libraries in one session. Do this only with the owner's consent; their photos go to their own Immich trash.
 
 ## Deleting is not permanent
 

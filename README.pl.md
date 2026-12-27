@@ -1,10 +1,21 @@
-# Catswipe
+<p align="center">
+  <img src="frontend/public/icon.svg" alt="Catswipe logo" width="120">
+</p>
+
+<h1 align="center">Catswipe</h1>
 
 [English](README.md)
 
 Mała aplikacja webowa (PWA) do sprzątania biblioteki [Immich](https://immich.app) z telefonu: pokazuje losowe zdjęcie z Twojej osi czasu, **w lewo – do kosza**, **w prawo – zostaje**. Jeden kontener Docker na własnym serwerze, interfejs po polsku i angielsku.
 
 Niezależny projekt, niezwiązany z zespołem Immich.
+
+<p align="center">
+  <img src="docs/screenshots/pl-deck.png" alt="Karta ze zdjęciem" width="24%">
+  <img src="docs/screenshots/pl-trash.png" alt="W lewo: kosz" width="24%">
+  <img src="docs/screenshots/pl-keep.png" alt="W prawo: zostaje" width="24%">
+  <img src="docs/screenshots/pl-menu.png" alt="Menu z dwoma kontami" width="24%">
+</p>
 
 ## Co robi
 
@@ -22,6 +33,10 @@ Niezależny projekt, niezwiązany z zespołem Immich.
 - Hasło trafia do Immich i nie jest zapisywane; przechowywany jest tylko token sesji, zaszyfrowany.
 - **Zdjęcia partnera nigdy się nie pokazują**, nawet przy udostępnianiu partnerowi na osi czasu. Pokazać i usunąć można tylko zasoby należące do aktywnego konta.
 - Serwer Immich musi mieć włączone logowanie hasłem.
+
+### Kilka kont naraz: także zdjęcia partnera
+
+Immich nie pozwala usunąć zdjęć, które udostępnia Ci partner. W Catswipe możesz dodać na jednym urządzeniu kilka kont (swoje i partnera, każde z własnym hasłem) i wybrać **Wszystkie na przemian**: karty z kont pojawiają się po kolei, a każde zdjęcie trafia do kosza z konta, do którego należy. Dzięki temu posprzątasz obie biblioteki za jednym razem. Rób to tylko za zgodą właściciela; jego zdjęcia trafiają do jego kosza w Immich.
 
 ## Usuwanie nie jest trwałe
 
