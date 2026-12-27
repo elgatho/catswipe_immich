@@ -1,0 +1,25 @@
+name: Bug report
+description: Something does not work (English or Polish)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove addresses, host names, e-mails, tokens and private photos before posting. Security problems go to SECURITY.md, not here.
+  - type: input
+    id: version
+    attributes: { label: Catswipe version }
+    validations: { required: true }
+  - type: input
+    id: immich
+    attributes: { label: Immich version }
+    validations: { required: true }
+  - type: input
+    id: client
+    attributes: { label: Phone / browser }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps, expected and actual result }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes: { label: Container logs, render: text }

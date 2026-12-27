@@ -1,0 +1,14 @@
+# allow-list: only what the Dockerfile copies
+*
+!backend
+!frontend
+!shared
+!docker
+**/node_modules
+**/dist
+**/data
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.log

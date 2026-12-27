@@ -1,0 +1,10 @@
+# Nakładka na ../compose.dev.yaml dla testów E2E (E2E_TARGET=docker):
+# port sterujący atrapy tylko na localhost i brak limitu logowań.
+services:
+  mock:
+    ports:
+      - "127.0.0.1:${E2E_MOCK_PORT:-2299}:2283"
+  catswipe:
+    environment:
+      LOGIN_LIMIT: "1000"
+      LOG_LEVEL: warn

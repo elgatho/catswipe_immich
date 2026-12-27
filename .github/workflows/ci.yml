@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Check, test, build, E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run build
+      - name: Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run build
+      - name: E2E
+        if: hashFiles('e2e/package.json') != ''
+        working-directory: e2e
+        run: |
+          npm ci
+          npm run check
+          npx playwright install --with-deps chromium
+          npm test
+
+  image:
+    name: Trial image build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: docker/Dockerfile
+          push: false
+          load: true
+          tags: catswipe:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Smoke test (starts and becomes healthy)
+        run: |
+          docker run -d --name smoke -e IMMICH_URL=http://127.0.0.1:9 -e TLS_MODE=proxy catswipe:ci
+          for _ in $(seq 1 30); do
+            if docker exec smoke node /app/healthcheck.mjs; then exit 0; fi
+            sleep 2
+          done
+          docker logs smoke
+          exit 1
