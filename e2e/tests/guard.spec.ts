@@ -2,7 +2,7 @@
 import type { Page, Route } from '@playwright/test';
 import { test, expect } from '../lib/fixtures.ts';
 import { USERS, mock } from '../lib/mock.ts';
-import { addAccount, decide, login, openMenu, switchTo, topCard, topId, touchSwipe, trashReady, undoButton } from '../lib/ui.ts';
+import { addAccount, decide, expectActive, fillLogin, login, openMenu, switchTo, topCard, topId, touchSwipe, trashReady, undoButton } from '../lib/ui.ts';
 
 const { anna, jan } = USERS;
 // `page.route` nie widzi żądań service workera (i tak nie dotyka zdjęć)
@@ -183,7 +183,11 @@ test('removing an account cancels its unsent deletions', async ({ page }) => {
   expect((await mock.assets()).some((a) => a.id === id)).toBe(true);
 
   // po ponownym dodaniu konta nic nie czeka, a zdjęcie nie liczy się jako przejrzane
-  await addAccount(page, anna);
+  // wybór pojedynczego konta jest zapamiętany, więc po dodaniu nie włącza się tryb na przemian
+  const again = await openMenu(page);
+  await again.getByRole('button', { name: 'Dodaj konto' }).click();
+  await fillLogin(page, anna);
+  await expectActive(page, anna);
   await expect(page.getByText(/^0 z \d+$/)).toBeVisible();
   await page.waitForTimeout(6500);
   expect(await mock.trashedIds()).toEqual([]);
