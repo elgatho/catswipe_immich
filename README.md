@@ -36,7 +36,7 @@ To switch to another person you **log in as them, with their e-mail and password
 
 ### Several accounts at once: cleaning up partner photos too
 
-Immich does not let you delete photos your partner shares with you. In Catswipe you can add several accounts to one device (yours and your partner's, each with its own password) and choose **All, taking turns**: cards alternate between accounts, and every photo is trashed by the account that owns it. So you can tidy up both libraries in one session. Do this only with the owner's consent; their photos go to their own Immich trash.
+Immich does not let you delete photos your partner shares with you. In Catswipe you can add several accounts to one device (yours and your partner's, each with its own password) and choose **Alternate all accounts**: cards alternate between accounts, and every photo is trashed by the account that owns it. So you can tidy up both libraries in one session. Do this only with the owner's consent; their photos go to their own Immich trash.
 
 ## Deleting is not permanent
 
