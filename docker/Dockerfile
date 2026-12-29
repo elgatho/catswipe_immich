@@ -2,7 +2,7 @@
 # Build context: repository root.  docker build -f docker/Dockerfile .
 
 # --- frontend bundle (architecture independent) ------------------------------
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS frontend
+FROM --platform=$BUILDPLATFORM node:26-bookworm-slim AS frontend
 WORKDIR /build/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
@@ -14,7 +14,7 @@ COPY docker/precompress.mjs /build/precompress.mjs
 RUN node /build/precompress.mjs dist
 
 # --- backend compile (architecture independent output) -----------------------
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS backend
+FROM --platform=$BUILDPLATFORM node:26-bookworm-slim AS backend
 WORKDIR /build/backend
 COPY backend/package.json backend/package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -34,7 +34,7 @@ CMD ["npm", "run", "mock"]
 # --- runtime dependencies, installed for the target architecture -------------
 # better-sqlite3 ships prebuilt binaries (linux x64/arm64) in the package, no compiler
 # needed. --ignore-scripts stops npm 10 from recompiling it because of binding.gyp.
-FROM node:22-bookworm-slim AS deps
+FROM node:26-bookworm-slim AS deps
 WORKDIR /app
 COPY backend/package.json backend/package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
@@ -42,7 +42,7 @@ RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 RUN node -e "const D=require('better-sqlite3'); new D(':memory:').close()"
 
 # --- final image -------------------------------------------------------------
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production \
     DATA_DIR=/data \
